@@ -90,6 +90,11 @@ pyjs_code_runner run script                                                     
 
 The `--headless` flag will run the browser in headless mode. If you want to see the browser open on your machine, you can remove this flag.
 
+The Python API accepts an optional Playwright browser channel through
+`backend_kwargs={"channel": "chromium"}`. This selects full Chromium's new
+headless mode instead of the default headless shell. Use `"chrome"` to select
+installed Google Chrome. With no channel, browser selection is unchanged.
+
 When you run this command you swill be able to see the output of the code in the terminal that looks like the following:
 
 ```bash
