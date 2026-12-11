@@ -187,7 +187,7 @@ def run(
     is not used then (None).
     `mounts`: (host directory, directory in the virtual file system) pairs.
     `async_main`: after running the script, await its `main()`.
-    `backend_kwargs`: port, headless, slow_mo, browser, preload_shared_libs.
+    `backend_kwargs`: port, headless, slow_mo, browser, channel, preload_shared_libs.
     """
     if pkg_file_filter is None:
         pkg_file_filter = pkg_file_filter_from_yaml(EMPACK_DEFAULT_CONFIG_PATH)

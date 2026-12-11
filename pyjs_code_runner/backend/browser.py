@@ -68,12 +68,14 @@ class BrowserBackend:
         headless=True,
         slow_mo=None,
         browser=BrowserType.chromium,
+        channel=None,
     ):
         self.host_work_dir = host_work_dir
         self.port = port if port is not None else find_free_port()
         self.headless = headless
         self.slow_mo = slow_mo
         self.browser = BrowserType(browser)
+        self.channel = channel
 
     def run(self):
         with serve(self.host_work_dir, self.port) as url:
@@ -86,7 +88,13 @@ class BrowserBackend:
 
     async def _run(self, page_url):
         async with async_playwright() as p:
-            browser = await launch_browser(p, self.browser, headless=self.headless, slow_mo=self.slow_mo)
+            browser = await launch_browser(
+                p,
+                self.browser,
+                headless=self.headless,
+                slow_mo=self.slow_mo,
+                channel=self.channel,
+            )
             try:
                 page = await browser.new_page()
                 page.set_default_timeout(TIMEOUT_MS)
