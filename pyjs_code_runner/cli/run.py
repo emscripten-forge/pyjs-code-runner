@@ -137,6 +137,12 @@ browser_option = typer.Option(
     help="""browser engine to run in (webkit is the engine behind Safari)""",
 )
 
+channel_option = typer.Option(
+    None,
+    "--channel",
+    help="Playwright browser channel, such as chromium or chrome",
+)
+
 
 @script_app.command()
 def browser_main(
@@ -155,6 +161,7 @@ def browser_main(
     headless: bool = headless_option,
     slow_mo: Optional[int] = slowmo_option,
     browser: BrowserType = browser_option,
+    channel: Optional[str] = channel_option,
     pyjs_npm: Optional[str] = pyjs_npm_option,
     packages: Optional[List[str]] = packages_option,
     arch: str = arch_option,
@@ -172,7 +179,9 @@ def browser_main(
         cache_dir=cache_dir,
         use_cache=cache,
         host_work_dir=host_work_dir,
-        backend_kwargs=dict(port=port, headless=headless, slow_mo=slow_mo, browser=browser),
+        backend_kwargs=dict(
+            port=port, headless=headless, slow_mo=slow_mo, browser=browser, channel=channel
+        ),
         pyjs_npm=pyjs_npm,
         packages=packages,
         arch=arch,
@@ -196,6 +205,7 @@ def browser_worker(
     headless: bool = headless_option,
     slow_mo: Optional[int] = slowmo_option,
     browser: BrowserType = browser_option,
+    channel: Optional[str] = channel_option,
     pyjs_npm: Optional[str] = pyjs_npm_option,
     packages: Optional[List[str]] = packages_option,
     arch: str = arch_option,
@@ -213,7 +223,9 @@ def browser_worker(
         cache_dir=cache_dir,
         use_cache=cache,
         host_work_dir=host_work_dir,
-        backend_kwargs=dict(port=port, headless=headless, slow_mo=slow_mo, browser=browser),
+        backend_kwargs=dict(
+            port=port, headless=headless, slow_mo=slow_mo, browser=browser, channel=channel
+        ),
         pyjs_npm=pyjs_npm,
         packages=packages,
         arch=arch,

@@ -88,6 +88,7 @@ class TestCli(object):
         to_mount_dir = tmpdir
         cli_mount = f"{str(tmpdir)}:{str(em_work_dir)}"
         backend_type, backend_args = backend_cli_settings
+        channel_args = ["--channel", "chromium"] if "chromium" in backend_args else []
 
         write_main(to_mount_dir, "print('hello world')")
 
@@ -96,6 +97,7 @@ class TestCli(object):
             "run",
             "script",
             backend_type,
+            *channel_args,
             *pyjs_args,
             "--mount",      cli_mount,
             "--script",     "main.py",

@@ -95,6 +95,9 @@ The Python API accepts an optional Playwright browser channel through
 headless mode instead of the default headless shell. Use `"chrome"` to select
 installed Google Chrome. With no channel, browser selection is unchanged.
 
+Both `browser-main` and `browser-worker` also accept `--channel chromium`
+on the command line.
+
 When you run this command you swill be able to see the output of the code in the terminal that looks like the following:
 
 ```bash
