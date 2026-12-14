@@ -69,6 +69,7 @@ class BrowserBackend:
         slow_mo=None,
         browser=BrowserType.chromium,
         channel=None,
+        args=None,
     ):
         self.host_work_dir = host_work_dir
         self.port = port if port is not None else find_free_port()
@@ -76,6 +77,7 @@ class BrowserBackend:
         self.slow_mo = slow_mo
         self.browser = BrowserType(browser)
         self.channel = channel
+        self.args = args
 
     def run(self):
         with serve(self.host_work_dir, self.port) as url:
@@ -94,6 +96,7 @@ class BrowserBackend:
                 headless=self.headless,
                 slow_mo=self.slow_mo,
                 channel=self.channel,
+                args=self.args,
             )
             try:
                 page = await browser.new_page()

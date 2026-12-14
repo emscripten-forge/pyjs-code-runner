@@ -24,7 +24,9 @@ class BrowserType(str, Enum):
     webkit = "webkit"
 
 
-async def launch_browser(playwright, browser, headless, slow_mo=None, channel=None):
+async def launch_browser(
+    playwright, browser, headless, slow_mo=None, channel=None, args=None
+):
     """Launch `browser` (a BrowserType or its name) with playwright."""
     browser = BrowserType(browser)
     launcher = getattr(playwright, browser.value)
@@ -33,6 +35,8 @@ async def launch_browser(playwright, browser, headless, slow_mo=None, channel=No
         kwargs["slow_mo"] = slow_mo
     if channel is not None:
         kwargs["channel"] = channel
+    if args is not None:
+        kwargs["args"] = args
     try:
         return await launcher.launch(**kwargs)
     except Exception as e:
