@@ -90,7 +90,12 @@ class TestCli(object):
         backend_type, backend_args = backend_cli_settings
         channel_args = ["--channel", "chromium"] if "chromium" in backend_args else []
 
-        write_main(to_mount_dir, "print('hello world')")
+        script = "print('hello world')"
+        if channel_args:
+            # Verify that the argument reaches the real browser.
+            channel_args.append("--browser-arg=--user-agent=pyjs-code-runner-test")
+            script += "\nimport pyjs\nprint(pyjs.js.navigator.userAgent)"
+        write_main(to_mount_dir, script)
 
         # fmt: off
         cli_args = [
@@ -109,6 +114,8 @@ class TestCli(object):
         result = runner.invoke(app, cli_args, catch_exceptions=False)
         assert result.exit_code == 0
         assert "hello world" in result.stdout
+        if channel_args:
+            assert "pyjs-code-runner-test" in result.stdout
 
     @pytest.mark.parametrize("with_return", [False, True])
     def test_async_hello_world(
